@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, send_from_directory
 from flask_cors import CORS
 import sqlite3
 from datetime import datetime, timedelta
@@ -7,7 +7,13 @@ import random
 app = Flask(__name__)
 CORS(app)
 DB_NAME = "smartwatt.db"
+@app.route('/static/manifest.json')
+def serve_manifest():
+    return send_from_directory('static', 'manifest.json', mimetype='application/manifest+json')
 
+@app.route('/static/sw.js')
+def serve_sw():
+    return send_from_directory('static', 'sw.js', mimetype='application/javascript')
 # ================= DATABASE INITIALIZATION =================
 def init_db():
     conn = sqlite3.connect(DB_NAME)
